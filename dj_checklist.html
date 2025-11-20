@@ -14,6 +14,8 @@
             --text-dark: #333333;
             --text-light: #666666;
             --border-color: #DDDDDD;
+            --secondary-blue: #2196F3; /* Наш синий для "есть на месте" */
+            --light-blue: #64B5F6;
         }
 
         body {
@@ -59,7 +61,35 @@
             border-bottom: none;
         }
 
-        /* Стилизация чекбоксов */
+        /* Для элементов с доп. галочкой "есть на месте" */
+        .checklist-item.has-on-site {
+            flex-direction: column; /* Размещаем основную и доп. галочку вертикально */
+            align-items: flex-start; /* Выравнивание по левому краю */
+            padding-bottom: 8px; /* Меньший нижний отступ, так как у нас 2 строки */
+        }
+
+        .item-line {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 5px; /* Небольшой отступ между основной и доп. галочкой */
+        }
+
+        .on-site-line {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-left: 32px; /* Отступ для выравнивания под основной текст */
+            margin-top: -3px; /* Смещаем вверх для компактности */
+        }
+
+        .on-site-line label {
+            color: var(--text-light);
+            font-size: 0.85em; /* Меньший шрифт для доп. галочки */
+        }
+
+
+        /* Стилизация чекбоксов (общие) */
         input[type="checkbox"] {
             /* Базовые стили для кроссбраузерности */
             -webkit-appearance: none;
@@ -74,6 +104,7 @@
             cursor: pointer;
             position: relative;
             top: 2px; /* Небольшое выравнивание */
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         input[type="checkbox"]:checked {
@@ -109,6 +140,25 @@
             text-decoration: line-through;
             color: var(--text-light);
         }
+        
+        /* Стили для чекбокса "есть на месте" */
+        .on-site-checkbox {
+            width: 18px; /* Чуть меньше */
+            height: 18px;
+            border: 2px solid var(--secondary-blue); /* Синий цвет */
+            border-radius: 3px; /* Чуть меньше радиус */
+            top: 0; /* Без смещения по вертикали */
+        }
+
+        .on-site-checkbox:checked {
+            background-color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+        }
+
+        .on-site-checkbox:checked::after {
+            font-size: 12px; /* Чуть меньше галочка */
+        }
+
 
         /* Подпункты */
         .sub-items {
@@ -145,7 +195,9 @@
             width: fit-content;
             margin: 30px auto 10px auto;
             padding: 12px 25px;
-            background-color: var(--primary-green);
+            background
+            -color: var
+            (--primary-green);
             color: var(--white);
             border: none;
             border-radius: 8px;
@@ -171,17 +223,35 @@
 
     <div class="checklist-container" id="djChecklistContainer">
         <ul>
-            <li class="checklist-item" data-item-id="speaker">
-                <input type="checkbox" id="speaker">
-                <label for="speaker">Колонка</label>
+            <li class="checklist-item has-on-site" data-item-id="speaker">
+                <div class="item-line">
+                    <input type="checkbox" id="speaker">
+                    <label for="speaker">Колонка</label>
+                </div>
+                <div class="on-site-line">
+                    <input type="checkbox" id="speaker-on-site" class="on-site-checkbox" data-main-target="speaker">
+                    <label for="speaker-on-site" class="on-site-label">есть на месте</label>
+                </div>
             </li>
-            <li class="checklist-item" data-item-id="mixer">
-                <input type="checkbox" id="mixer">
-                <label for="mixer">Микшерный пульт</label>
+            <li class="checklist-item has-on-site" data-item-id="mixer">
+                <div class="item-line">
+                    <input type="checkbox" id="mixer">
+                    <label for="mixer">Микшерный пульт</label>
+                </div>
+                <div class="on-site-line">
+                    <input type="checkbox" id="mixer-on-site" class="on-site-checkbox" data-main-target="mixer">
+                    <label for="mixer-on-site" class="on-site-label">есть на месте</label>
+                </div>
             </li>
-            <li class="checklist-item" data-item-id="tv-stand">
-                <input type="checkbox" id="tv-stand">
-                <label for="tv-stand">Телевизор + стойка</label>
+            <li class="checklist-item has-on-site" data-item-id="tv-stand">
+                <div class="item-line">
+                    <input type="checkbox" id="tv-stand">
+                    <label for="tv-stand">Телевизор + стойка</label>
+                </div>
+                <div class="on-site-line">
+                    <input type="checkbox" id="tv-stand-on-site" class="on-site-checkbox" data-main-target="tv-stand">
+                    <label for="tv-stand-on-site" class="on-site-label">есть на месте</label>
+                </div>
             </li>
             <li class="checklist-item" data-item-id="cables">
                 <input type="checkbox" id="cables" class="parent-checkbox">
@@ -189,86 +259,104 @@
                 <ul class="sub-items">
                     <li class="sub-checklist-item">
                         <input type="checkbox" id="cables-xlr" data-parent="cables">
-                        <label for="cables-xlr">3 XLR-X
-                            LR</label>
-                        </li>
-                        <li class="sub-checklist-item">
-                            <input type="checkbox" id="cables-jack-mini" data-parent="cables">
-                            <label for="cables-jack-mini">2 JACK 6.3 - mini JACK</label>
-                        </li>
-                        <li class="sub-checklist-item">
-                            <input type="checkbox" id="cables-hdmi" data-parent="cables">
-                            <label for="cables-hdmi">HDMI</label>
-                        </li>
-                        <li class="sub-checklist-item">
-                            <input type="checkbox" id="cables-jack-jack" data-parent="cables">
-                            <label for="cables-jack-jack">JACK 6.3 - JACK 6.3</label>
-                        </li>
-                    </ul>
-                </li>
-                <li class="checklist-item" data-item-id="microphones">
+                        <label for="cables-xlr">3 XLR-XLR</label>
+                    </li>
+                    <li class="sub-checklist-item">
+                        <input type="checkbox" id="cables-jack-mini" data-parent="cables">
+                        <label for="cables-jack-mini">2 JACK 6.3 - mini JACK</label>
+                    </li>
+                    <li class="sub-checklist-item">
+                        <input type="checkbox" id="cables-hdmi" data-parent="cables">
+                        <label for="cables-hdmi">HDMI</label>
+                    </li>
+                    <li class="sub-checklist-item">
+                        <input type="checkbox" id="cables-jack-jack" data-parent="cables">
+                        <label for="cables-jack-jack">JACK 6.3 - JACK 6.3</label>
+                    </li>
+                    <li class="sub-checklist-item">
+                        <input type="checkbox" id="cables-mixer-power" data-parent="cables"><label for="cables-mixer-power">Блок питания микшер</label>
+                    </li>
+                    <li class="sub-checklist-item">
+                        <input type="checkbox" id="cables-mic-power" data-parent="cables">
+                        <label for="cables-mic-power">Блок питания микрофоны</label>
+                    </li>
+                    <li class="sub-checklist-item">
+                        <input type="checkbox" id="cables-mic-power" data-parent="cables">
+                        <label for="cables-mic-power">Раздвоитель/Аудиокарта</label>
+                    </li>
+                </ul>
+            </li>
+            <!-- ИЗМЕНЕННЫЙ ПУНКТ ДЛЯ МИКРОФОНОВ -->
+            <li class="checklist-item has-on-site" data-item-id="microphones">
+                <div class="item-line">
                     <input type="checkbox" id="microphones" class="parent-checkbox">
                     <label for="microphones">Микрофоны</label>
-                    <ul class="sub-items">
-                        <li class="sub-checklist-item">
-                            <input type="checkbox" id="mics-station" data-parent="microphones">
-                            <label for="mics-station">станция</label>
-                        </li>
-                        <li class="sub-checklist-item">
-                            <input type="checkbox" id="mics-units" data-parent="microphones">
-                            <label for="mics-units">микрофоны</label>
-                        </li>
-                    </ul>
-                </li>
-                <li class="checklist-item" data-item-id="bluetooth-headphones">
-                    <input type="checkbox" id="bluetooth-headphones">
-                    <label for="bluetooth-headphones">Блютуз наушники</label>
-                </li>
-                <li class="checklist-item" data-item-id="sapper-remote">
-                    <input type="checkbox" id="sapper-remote">
-                    <label for="sapper-remote">Пульт от сапера</label>
-                </li>
-            </ul>
-        </div>
-    
-        <button id="resetButton">Сбросить чек-лист</button>
-    
-        <script>
-            const STORAGE_KEY = 'friendsShowDjChecklist';
-            const checklistContainer = document.getElementById('djChecklistContainer');
-            const resetButton = document.getElementById('resetButton');
-    
-            // Функция для сохранения состояния в localStorage
-            function saveChecklistState() {
-                const state = {};
-                checklistContainer.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-                    state[checkbox.id] = checkbox.checked;
-                });
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            }
-    
-            // Функция для загрузки состояния из localStorage
-            function loadChecklistState() {
-                const savedState = localStorage.getItem(STORAGE_KEY);
-                if (savedState) {
-                    const state = JSON.parse(savedState);
-                    for (const id in state) {
-                        const checkbox = document.getElementById(id);
-                        if (checkbox) {
-                            checkbox.checked = state[id];
-                        }
+                </div>
+                <div class="on-site-line">
+                    <input type="checkbox" id="microphones-on-site" class="on-site-checkbox" data-main-target="microphones">
+                    <label for="microphones-on-site" class="on-site-label">есть на месте</label>
+                </div>
+                <ul class="sub-items">
+                    <li class="sub-checklist-item">
+                        <input type="checkbox" id="mics-station" data-parent="microphones">
+                        <label for="mics-station">станция</label>
+                    </li>
+                    <li class="sub-checklist-item">
+                        <input type="checkbox" id="mics-units" data-parent="microphones">
+                        <label for="mics-units">микрофоны</label>
+                    </li>
+                </ul>
+            </li>
+            <!-- КОНЕЦ ИЗМЕНЕННОГО ПУНКТА -->
+            <li class="checklist-item" data-item-id="bluetooth-headphones">
+                <input type="checkbox" id="bluetooth-headphones">
+                <label for="bluetooth-headphones">Блютуз наушники</label>
+            </li>
+            <li class="checklist-item" data-item-id="sapper-remote">
+                <input type="checkbox" id="sapper-remote">
+                <label for="sapper-remote">Пульт от сапера</label>
+            </li>
+        </ul>
+    </div>
+
+    <button id="resetButton">Сбросить чек-лист</button>
+
+    <script>
+        const STORAGE_KEY = 'friendsShowDjChecklist';
+        const checklistContainer = document.getElementById('djChecklistContainer');
+        const resetButton = document.getElementById('resetButton');
+
+        // Функция для сохранения состояния в localStorage
+        function saveChecklistState() {
+            const state = {};
+            checklistContainer.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                state[checkbox.id] = checkbox.checked;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        // Функция для загрузки состояния из localStorage
+        function loadChecklistState() {
+            const savedState = localStorage.getItem(STORAGE_KEY);
+            if (savedState) {
+                const state = JSON.parse(savedState);
+                for (const id in state) {
+                    const checkbox = document.getElementById(id);
+                    if (checkbox) {
+                        checkbox.checked = state[id];
                     }
                 }
-                updateAllParentCheckboxes(); // Обновить состояния родительских чекбоксов после загрузки
             }
-    
-            // Функция для обновления состояния родительского чекбокса
-            function updateParentCheckbox(parentId) {
-                const parentCheckbox = document.getElementById(parentId);
-                if (parentCheckbox && parentCheckbox.classList.contains('parent-checkbox')) {
-                    const subCheckboxes = checklistContainer.querySelectorAll(`[data-parent="${parentId}"]`);
-                    if (subCheckboxes.length > 0) { // Только если есть подпункты
-                        const allSubChecked = Array.from(subCheckboxes).every(subCheckbox => subCheckbox.checked);
+            updateAllParentCheckboxes(); // Обновить состояния родительских чекбоксов после загрузки
+        }
+
+        // Функция для обновления состояния родительского чекбокса
+        function updateParentCheckbox(parentId) {
+            const parentCheckbox = document.getElementById(parentId);
+            if (parentCheckbox && parentCheckbox.classList.contains('parent-checkbox')) {
+                const subCheckboxes = checklistContainer.querySelectorAll(`[data-parent="${parentId}"]`);
+                if (subCheckboxes.length > 0) {
+                    const allSubChecked = Array.from(subCheckboxes).every(subCheckbox => subCheckbox.checked);
                     parentCheckbox.checked = allSubChecked;
                 }
             }
@@ -285,15 +373,58 @@
         checklistContainer.addEventListener('change', (event) => {
             const changedCheckbox = event.target;
             if (changedCheckbox.type === 'checkbox') {
-                saveChecklistState();
+                // Если это чекбокс "есть на месте"
+                if (changedCheckbox.classList.contains('on-site-checkbox')) {
+                    const mainTargetId = changedCheckbox.dataset.mainTarget;
+                    const mainCheckbox = document.getElementById(mainTargetId);
+                    
+                    if (mainCheckbox) {
+                        const listItem = mainCheckbox.closest('.checklist-item');
+                        const isMainAlsoParent = mainCheckbox.classList.contains('parent-checkbox');
+
+                        if (changedCheckbox.checked) {
+                            if (!isMainAlsoParent) {
+                                // Если основной чекбокс НЕ родительский, просто отмечаем его
+                                mainCheckbox.checked = true;
+                            } else {
+                                // Если основной чекбокс ЯВЛЯЕТСЯ родительским, отмечаем все его подпункты
+                                const subCheckboxes = listItem.querySelectorAll(`[data-parent="${mainTargetId}"]`);
+                                subCheckboxes.forEach(subCheckbox => {
+                                    subCheckbox.checked = true;
+                                });
+                                // Состояние основного чекбокса обновится функцией updateParentCheckbox позже
+                            }
+                        } else {
+                            // Если "есть на месте" СНЯТ, снимаем отметку с основного пункта и/или его подпунктов
+                            if (!isMainAlsoParent) {
+                                // Если основной чекбокс НЕ родительский, снимаем с него отметку
+                                mainCheckbox.checked = false;
+                            } else {
+                                // Если основной чекбокс ЯВЛЯЕТСЯ родительским, снимаем отметку со всех его подпунктов
+                                const subCheckboxes = listItem.querySelectorAll(`[data-parent="${mainTargetId}"]`);
+                                subCheckboxes.forEach(subCheckbox => {
+                                    subCheckbox.checked = false;
+                                });
+                                // Состояние основного чекбокса обновится функцией updateParentCheckbox позже
+                            }
+                        }
+                    }
+                }
 
                 // Если это подпункт, обновить его родителя
+                // Этот блок также поймает подпункты, измененные логикой on-site-checkbox
                 const parentId = changedCheckbox.dataset.parent;
                 if (parentId) {
                     updateParentCheckbox(parentId);
-                    saveChecklistState(); // Сохранить состояние родителя
-                } 
-                updateAllParentCheckboxes(); // Пересчитываем все родители после любого изменения
+                }
+                
+                // Сохранить состояние после любого изменения
+                saveChecklistState();
+
+                // Обновить все родительские чекбосы. Это важно для обеспечения согласованности,
+                // особенно когда чекбокс "есть на месте" изменяет подпункты, или когда
+                // происходят прямые изменения подпунктов.
+                updateAllParentCheckboxes(); 
             }
         });
 
